@@ -1,0 +1,29 @@
+---
+title: "Stats371 Project 2 Write-Up"
+output: pdf_document
+---
+
+```{setup r}
+
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(ggplot2)
+library(dplyr)
+library(Stat2Data)
+
+```
+
+```{r tidy data}
+data("ICU")
+
+my.ICU <- ICU %>%
+  mutate(Survive = as.factor(ifelse(Survive == 1, 'Discharged', 'Died'))) %>%
+  mutate(Sex = as.factor(ifelse(Sex == 1, 'Female', 'Male'))) %>%
+  mutate(Infection = as.factor(ifelse(Infection == 1, 'Infection suspected', 'No infection'))) %>%
+  mutate(Emergency = as.factor(ifelse(Emergency == 1, 'Emergency admission', 'Elective admission'))) %>%
+  mutate(AgeGroup = as.factor(ifelse(AgeGroup == 1, "Young", ifelse(AgeGroup == 2, "Middle", ifelse(AgeGroup == 3, "Old", "dne")))))
+
+
+```
+
+
