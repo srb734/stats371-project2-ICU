@@ -55,3 +55,23 @@ not.infect.metadata <- ICU.not.infected %>%
 
 ICU.metadata <- rbind(infect.metadata, not.infect.metadata)
                            
+
+
+#######DEC2
+
+hypertensive <- my.ICU %>%
+  filter(SysBP > 130 ) %>%
+  mutate(BPCat = "hypertensive")
+
+normal <- my.ICU %>%
+  filter(90 < SysBP & SysBP < 129) %>%
+  mutate(BPCat = "normal")
+
+
+hypotensive <- my.ICU %>%
+  filter(SysBP < 90) %>%
+  mutate(BPCat = "hypotensive")
+
+ICU.BPs <- rbind(hypertensive, normal, hypotensive)
+
+
